@@ -23,32 +23,32 @@ fname_map = FEATURE_LABELS_I18N.get(lang_code, FEATURE_LABELS_I18N["en"])
 
 EDA_I18N = {
     "vi": {
-        "title": "📊 Khai phá Dữ liệu (Data Mining), Thống kê Dataset & Chọn lọc Đặc trưng",
-        "subtitle": "Quy trình Data Mining hoàn chỉnh trên bộ dữ liệu CDC BRFSS 2015: Tình trạng dữ liệu → Thống kê mô tả → Dashboard EDA → Nhóm biến & Feature Selection (21 → 7 biến) → Lý do đề xuất thuật toán.",
-        "kpi1": "Tổng mẫu khảo sát (BRFSS)",
-        "kpi2": "Giá trị khuyết thiếu (Missing)",
-        "kpi3": "Tỷ lệ Dương tính (Mất cân bằng)",
-        "kpi4": "Chọn lọc Đặc trưng (Feature Selection)",
-        "sec1": "1. Tình trạng Dataset & Kiểm định Chất lượng Dữ liệu (Dataset Health)",
+        "title": "📊 Khai phá Dữ liệu, Thống kê & Chọn lọc Đặc trưng",
+        "subtitle": "Quy trình khai phá dữ liệu hoàn chỉnh trên bộ dữ liệu khảo sát y tế CDC 2015: Tình trạng dữ liệu → Thống kê mô tả → Biểu đồ trực quan → Phân nhóm & Chọn lọc đặc trưng (21 → 7 biến) → Lý do đề xuất thuật toán.",
+        "kpi1": "Tổng mẫu khảo sát",
+        "kpi2": "Giá trị khuyết thiếu",
+        "kpi3": "Tỷ lệ Dương tính",
+        "kpi4": "Chọn lọc Đặc trưng",
+        "sec1": "1. Tình trạng Bộ dữ liệu & Kiểm định Chất lượng",
         "sec1_bullets": (
-            "- **Nguồn gốc & Quy mô:** Bộ dữ liệu **CDC Behavioral Risk Factor Surveillance System (BRFSS) 2015** (`UCI ID #891`) gồm **253,680** người trưởng thành tại Hoa Kỳ với **21 chỉ số sức khỏe gốc**.\n"
-            "- **Độ sạch dữ liệu (`Missing = 0%`):** Toàn bộ **253,680 dòng × 11 cột** đều sạch hoàn toàn (`0` ô trống, không có ngoại lai âm hoặc lỗi định dạng). Trong `Pipeline`, nhóm vẫn tích hợp `SimpleImputer` + kẹp biên BMI `[12.0, 70.0]` để chống crash khi người dùng nhập số đo cực trị.\n"
-            "- **Tình trạng mất cân bằng lớp nghiêm trọng (`13.93%` vs `86.07%`):** Có **35,346** ca tiểu đường/tiền tiểu đường (`13.93%`) so với **218,334** người khỏe mạnh (`86.07%` — tỷ lệ ~`1 : 6.2`). Vì vậy **Accuracy thuần túy bị sai lệch** (dự đoán ai cũng khỏe mạnh đã đạt `86.1%` Accuracy nhưng `Recall = 0%`!), buộc phải dùng **Recall, Precision, F1, PR-AUC** và **Ngưỡng cắt tối ưu chi phí (`0.18`)**.\n"
-            "- **Vì sao giữ nguyên các cấu hình khảo sát trùng nhau (`119,726` mẫu rời rạc lặp lại) và loại bỏ file `5050split`?** Khi khảo sát `253,680` người bằng các câu hỏi nhị phân/thứ bậc, nhiều người khỏe mạnh có cùng tổ hợp trả lời. Giữ nguyên tần suất gốc giúp xác suất dự đoán phản ánh đúng tỷ lệ mắc bệnh thực tế trong cộng đồng (`Brier Score = 0.0979`)."
+            "- **Nguồn gốc & Quy mô:** Bộ dữ liệu khảo sát y tế Hoa Kỳ **CDC BRFSS 2015** gồm **253,680** người trưởng thành với **21 chỉ số sức khỏe gốc**.\n"
+            "- **Độ sạch dữ liệu:** Toàn bộ **253,680 dòng × 11 cột** đều sạch hoàn toàn (`0` ô trống, không có giá trị âm hay lỗi định dạng). Quy trình xử lý vẫn tích hợp tự động điền giá trị thiếu và kẹp biên chỉ số BMI `[12.0, 70.0]` để ứng dụng không bao giờ gặp lỗi khi người dùng nhập số đo cực trị.\n"
+            "- **Tình trạng mất cân bằng lớp nghiêm trọng:** Có **35,346** ca tiểu đường/tiền tiểu đường (**13.93%**) so với **218,334** người khỏe mạnh (**86.07%** — tỷ lệ ~`1 : 6.2`). Vì vậy chỉ số độ chính xác thuần túy dễ gây hiểu lầm, nên hệ thống ưu tiên đánh giá bằng **Độ nhạy, Độ chuẩn xác, F1-Score, PR-AUC** và **Ngưỡng cắt tối ưu chi phí (`0.18`)**.\n"
+            "- **Vì sao giữ nguyên cấu hình khảo sát trùng lặp (`119,726` mẫu rời rạc) và không dùng bản chia cân bằng 50/50?** Khi khảo sát `253,680` người bằng câu hỏi trắc nghiệm, nhiều người khỏe mạnh có cùng tổ hợp trả lời. Giữ nguyên tần suất gốc giúp xác suất dự đoán phản ánh đúng tỷ lệ mắc bệnh ngoài thực tế."
         ),
-        "sec2": "2. Dashboard Khám phá Dữ liệu Trực quan (Interactive EDA Dashboard)",
+        "sec2": "2. Biểu đồ Khám phá Dữ liệu Trực quan",
         "dim_select": "Chọn chiều phân tích tỷ lệ mắc Tiểu đường / Tiền tiểu đường:",
         "dim_opts": {
-            "genhlth": "Tự đánh giá sức khỏe tổng quát (GenHlth: 1 → 5)",
-            "bmi": "Phân nhóm BMI (chuẩn Châu Á & WHO)",
-            "age": "Nhóm tuổi 5 năm (Age: 18–24 → 80+)",
-            "comorb": "Hiệu ứng cộng hưởng số bệnh nền (0 → 4 bệnh lý đi kèm)",
+            "genhlth": "Tự đánh giá sức khỏe tổng quát (từ Rất khỏe đến Kém)",
+            "bmi": "Phân nhóm chỉ số BMI (theo chuẩn Châu Á & Tổ chức Y tế Thế giới)",
+            "age": "Nhóm tuổi 5 năm (từ 18–24 đến trên 80 tuổi)",
+            "comorb": "Hiệu ứng cộng hưởng số bệnh nền đi kèm (từ 0 đến 4 bệnh lý)",
         },
-        "chart1_title": "Tỷ lệ mắc Tiểu đường / Tiền tiểu đường theo nhóm (Đường đứt nét = TB toàn quần thể 13.9%)",
-        "chart2_title": "Độ lớn Tương quan |r| với Tiểu đường (Xanh đậm = 7 biến được chọn vào App)",
-        "sec3": "3. Bảng Số liệu Thống kê Mô tả & So sánh 2 Nhóm (Khỏe mạnh vs. Tiểu đường)",
-        "sec4": "4. Phân nhóm 21 Biến Gốc & Quy trình Feature Selection (21 → 10 → 7 Biến)",
-        "sec5": "5. Đề xuất Thuật toán & Lý do Lựa chọn (Why Histogram Gradient Boosting?)",
+        "chart1_title": "Tỷ lệ mắc Tiểu đường / Tiền tiểu đường theo nhóm (Đường nét đứt = TB toàn quần thể 13.9%)",
+        "chart2_title": "Độ lớn tương quan với Tiểu đường (Xanh đậm = 7 biến được chọn vào ứng dụng)",
+        "sec3": "3. Bảng Số liệu Thống kê Mô tả & So sánh 2 Nhóm",
+        "sec4": "4. Phân nhóm 21 Biến Gốc & Quy trình Chọn lọc Đặc trưng (21 → 10 → 7 Biến)",
+        "sec5": "5. Đề xuất Thuật toán & Lý do Lựa chọn",
     },
     "en": {
         "title": "📊 Data Mining, Dataset Health, Interactive EDA & Feature Selection",

@@ -1,8 +1,12 @@
 # Diabetes Screening Assistant (Topic T3: CDC BRFSS 2015)
 
+- **Project Team (Eastern International University — Becamex Business School):**
+  - **Đoàn Mỹ Duyên**
+  - **Võ Thị Yến Như**
+  - **Lê Nhật Trường**
 - **Live Web App (Streamlit Community Cloud):** https://diabetes-screening-assistant-t3-jew6ba9ep8wvmpwr5ryvch.streamlit.app
 - **Public GitHub Repository:** https://github.com/5yf8sygp5p-prog/diabetes-screening-assistant-t3
-- **Public Demo Video (Full HD 1080p):** [▶️ Watch Demo Video Online](https://drive.google.com/file/d/17pY_dT8JR3JlkTB_gc_5dMLrEjWlRluP/view?usp=sharing)
+- **Application Video (Full HD 1080p):** [▶️ Watch Video Online](https://drive.google.com/file/d/17pY_dT8JR3JlkTB_gc_5dMLrEjWlRluP/view?usp=sharing)
 
 > ⚠️ **Disclaimer:** *Educational project — not for clinical use. Results describe statistical patterns in a 2015 US telephone health survey and are not medical advice.*
 
@@ -114,10 +118,10 @@ streamlit run app.py
 
 ---
 
-## 9. Demo Video (Public Access — Click to Watch)
+## 9. Application Video (Public Access — Click to Watch)
 
 > 🎬 **Public Streaming Link (Anyone can click & watch without signing in):**  
-> 👉 **[▶️ Watch Full HD 1080p Demo Video on Google Drive](https://drive.google.com/file/d/17pY_dT8JR3JlkTB_gc_5dMLrEjWlRluP/view?usp=sharing)**
+> 👉 **[▶️ Watch Full HD 1080p Video on Google Drive](https://drive.google.com/file/d/17pY_dT8JR3JlkTB_gc_5dMLrEjWlRluP/view?usp=sharing)**
 
-[![Watch Full HD Demo Video](demo_video_preview.png)](https://drive.google.com/file/d/17pY_dT8JR3JlkTB_gc_5dMLrEjWlRluP/view?usp=sharing)
+[![Watch Full HD Application Video](demo_video_preview.png)](https://drive.google.com/file/d/17pY_dT8JR3JlkTB_gc_5dMLrEjWlRluP/view?usp=sharing)
 

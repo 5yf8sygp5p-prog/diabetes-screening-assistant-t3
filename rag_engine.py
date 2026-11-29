@@ -181,8 +181,23 @@ KNOWLEDGE_BASE: List[Dict[str, str]] = [
             "(3) Cost Control (~$0.0000): Semantic query cache + Top-3 RAG compression (~380 prompt tokens, cutting token cost by ~95%) + free-tier/local routing; "
             "(4) Traffic & Trial Resilience: Sliding-window rate limiter (30 req/min) + instant circuit-breaker fallback to our deterministic Local RAG Synthesizer (<20ms, zero downtime under classroom traffic spikes or exhausted API trials)."
         ),
-        "tip_vi": "Bạn có thể bấm mở thanh '📚 Nguồn RAG & Thông số Hệ thống AI (Model · Chi phí · Lưu lượng)' ngay bên dưới câu trả lời để kiểm tra trực tiếp!",
-        "tip_en": "Expand '📚 Retrieved RAG Sources & AI Telemetry (Model · Cost · Traffic/Trial)' right below any chat answer to inspect live metrics!",
+        "tip_vi": "Bạn có thể xem bảng tóm tắt kiến trúc AI ngay trên trang 'Về Mô hình AI' ở thanh menu bên trái nhé!",
+        "tip_en": "You can review the full AI architecture summary on the 'About Model' page in the left sidebar!",
+    },
+    {
+        "id": "KB-10",
+        "source": "Project Team & Academic Credits — Eastern International University (EIU)",
+        "tags": "nhóm thành viên tác giả ai làm app này đoàn mỹ duyên võ thị yến như lê nhật trường team author members who built created eiu",
+        "content_vi": (
+            "Ứng dụng Trợ lý Kiểm tra Nguy cơ Tiểu đường Tại nhà được xây dựng và phát triển bởi nhóm 3 sinh viên Trường Kinh doanh Becamex — Đại học Quốc tế Miền Đông (EIU): "
+            "Đoàn Mỹ Duyên, Võ Thị Yến Như, và Lê Nhật Trường."
+        ),
+        "content_en": (
+            "The Diabetes Screening Assistant web application was designed and developed by a 3-member student team from Becamex Business School, Eastern International University (EIU): "
+            "Doan My Duyen, Vo Thi Yen Nhu, and Le Nhat Truong."
+        ),
+        "tip_vi": "Bạn có thể xem đầy đủ thông tin nhóm thực hiện dự án ở ngay đầu trang 'Về Mô hình AI' trên thanh menu bên trái!",
+        "tip_en": "You can see the full Project Team credits right at the top of the 'About Model' page in the sidebar!",
     },
 ]
 
@@ -301,7 +316,7 @@ def synthesize_local_rag_reply(
 
     if rag_hits and rag_hits[0]["score"] >= 0.09:
         top = rag_hits[0]
-        is_tech_q = top["id"] in ("KB-06", "KB-07", "KB-09")
+        is_tech_q = top["id"] in ("KB-06", "KB-07", "KB-09", "KB-10")
 
         if lang_key == "vi":
             if is_tech_q:

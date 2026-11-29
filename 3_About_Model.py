@@ -26,17 +26,56 @@ fname_map = FEATURE_LABELS_I18N.get(lang_code, FEATURE_LABELS_I18N["en"])
 st.title(t["ab_title"])
 st.markdown(f"<div class='edu-warning-box'>{t['disclaimer_long']}</div>", unsafe_allow_html=True)
 
+# Project Team Card (Legit Academic & CV Credits)
+_TEAM_I18N = {
+    "vi": (
+        "👥 Nhóm Thực Hiện Dự Án",
+        "Trường Kinh doanh Becamex · Đại học Quốc tế Miền Đông (EIU) · Dự án Khoa học Dữ liệu & Y tế",
+        "Thành viên thực hiện",
+    ),
+    "en": (
+        "👥 Project Team",
+        "Becamex Business School · Eastern International University (EIU) · Healthcare Data Mining Project",
+        "Developed by",
+    ),
+    "zh": (
+        "👥 项目团队成员",
+        "Becamex 商学院 · 东方国际大学 (EIU) · 医疗数据挖掘项目",
+        "团队成员",
+    ),
+    "fr": (
+        "👥 Équipe du Projet",
+        "École de Commerce Becamex · Université Internationale de l'Est (EIU)",
+        "Réalisé par",
+    ),
+}
+_tm_title, _tm_sub, _tm_role = _TEAM_I18N.get(lang_code, _TEAM_I18N["en"])
+st.markdown(
+    "<div style='background:linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border:1.5px solid #bfdbfe; "
+    "border-left:6px solid #1d4ed8; border-radius:14px; padding:16px 22px; margin:12px 0 18px 0; "
+    "box-shadow:0 3px 10px rgba(37,99,235,0.06);'>"
+    f"<div style='font-size:1.08rem; font-weight:800; color:#1e3a8a; margin-bottom:4px;'>{_tm_title}</div>"
+    f"<div style='font-size:0.86rem; color:#475569; margin-bottom:12px;'>{_tm_sub}</div>"
+    "<div style='display:flex; flex-wrap:wrap; gap:12px;'>"
+    "<div style='background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:10px 18px; font-weight:700; color:#0f172a;'>🎓 Đoàn Mỹ Duyên</div>"
+    "<div style='background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:10px 18px; font-weight:700; color:#0f172a;'>🎓 Võ Thị Yến Như</div>"
+    "<div style='background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:10px 18px; font-weight:700; color:#0f172a;'>🎓 Lê Nhật Trường</div>"
+    "</div>"
+    "</div>",
+    unsafe_allow_html=True,
+)
+
 st.subheader(t["ab_decision_title"])
 st.markdown(t["ab_decision_text"])
 
 st.subheader(t["ab_data_title"])
 if lang_code == "vi":
     st.markdown(
-        f"- **Nguồn dữ liệu:** CDC Behavioral Risk Factor Surveillance System (BRFSS) 2015, *Diabetes Health Indicators* (`diabetes_binary_health_indicators_BRFSS2015.csv`), **{ds['n_raw']:,}** câu trả lời khảo sát.\n"
-        f"- **Biến mục tiêu:** `Diabetes_binary = 1` nếu người trả lời **báo cáo** mắc tiểu đường hoặc tiền tiểu đường (nhãn tự khai báo).\n"
-        f"- **Làm sạch dữ liệu:** Tập dữ liệu sạch gồm **{ds['n_clean']:,}** dòng (**{ds['prevalence_clean']:.1%}** nhãn dương tính). Không có giá trị khuyết thiếu.\n"
-        f"- **Phân chia dữ liệu (Split):** Phân tầng **60 / 20 / 20** (Train **{ds['n_train']:,}** · Validation **{ds['n_val']:,}** · Test **{ds['n_test']:,}**). Ngưỡng cắt được chọn trên tập Validation; mọi chỉ số báo cáo đều tính trên tập Test độc lập.\n"
-        f"- **Pipeline:** Toàn bộ bước tiền xử lý (`ColumnTransformer`) và mô hình được đóng gói chung trong một `scikit-learn` `Pipeline` (`models/pipeline.joblib` & `models/inydb`)."
+        f"- **Nguồn dữ liệu:** Khảo sát y tế Hoa Kỳ CDC BRFSS 2015 gồm **{ds['n_raw']:,}** câu trả lời khảo sát.\n"
+        f"- **Biến mục tiêu:** Người tham gia tự báo cáo từng được chẩn đoán mắc tiểu đường hoặc tiền tiểu đường.\n"
+        f"- **Làm sạch dữ liệu:** Tập dữ liệu sạch gồm **{ds['n_clean']:,}** dòng (**{ds['prevalence_clean']:.1%}** nhãn dương tính), không có giá trị khuyết thiếu.\n"
+        f"- **Phân chia dữ liệu:** Phân tầng **60 / 20 / 20** (Huấn luyện **{ds['n_train']:,}** · Kiểm định chọn ngưỡng **{ds['n_val']:,}** · Kiểm thử độc lập **{ds['n_test']:,}**). Mọi chỉ số báo cáo đều tính trên tập kiểm thử độc lập.\n"
+        f"- **Quy trình đóng gói:** Toàn bộ bước tiền xử lý và mô hình được đóng gói thống nhất trong một đường ống xử lý chuẩn hóa nhằm ngăn ngừa tuyệt đối rò rỉ dữ liệu."
     )
 elif lang_code == "zh":
     st.markdown(
@@ -108,25 +147,24 @@ for m in _ordered_models:
 if lang_code == "vi":
     mc_headers = (
         "<tr>"
-        "<th>Mô hình (Model)</th>"
-        "<th style='text-align:right;'>1. Recall (Độ nhạy — Bắt trúng bệnh)</th>"
-        "<th style='text-align:right;'>2. Precision (Độ chuẩn khi báo động)</th>"
-        "<th style='text-align:right;'>3. F1-Score (Cân bằng tối ưu)</th>"
-        "<th style='text-align:right;'>4. PR-AUC (Test)</th>"
+        "<th>Mô hình</th>"
+        "<th style='text-align:right;'>1. Độ nhạy (Recall)</th>"
+        "<th style='text-align:right;'>2. Độ chuẩn xác (Precision)</th>"
+        "<th style='text-align:right;'>3. Chỉ số F1</th>"
+        "<th style='text-align:right;'>4. PR-AUC</th>"
         "<th style='text-align:right;'>Số câu hỏi</th>"
         "</tr>"
     )
     mc_caption = (
-        "📌 Thứ tự ưu tiên trong sàng lọc y tế: **Recall** (hạn chế bỏ sót người bệnh) → **Precision** (giảm báo động giả) → "
-        "**F1-Score** (tổng hợp cân bằng Recall & Precision; mô hình trên App đạt F1 cao nhất **0.456** và Precision cao nhất **33.6%** chỉ với 7 câu hỏi)."
+        "📌 Thứ tự ưu tiên trong sàng lọc y tế: **Độ nhạy** (hạn chế bỏ sót người bệnh) → **Độ chuẩn xác** (giảm báo động giả) → "
+        "**Chỉ số F1** (cân bằng tổng thể; mô hình đang triển khai đạt F1 cao nhất **0.456** và Độ chuẩn xác cao nhất **33.6%** chỉ với 7 câu hỏi)."
     )
     mc_summary = (
-        "**Lý do đề xuất thuật toán đang chạy trên App (`Histogram Gradient Boosting — 7 câu hỏi`):** "
-        "Nắm bắt được tương tác phi tuyến giữa `BMI`, `Huyết áp cao`, `Mỡ máu` và `Tuổi` trên 253,680 mẫu khảo sát, "
-        "giữ trọn **100% PR-AUC (`0.418`)** so với bản 10 câu mà người dùng chỉ mất chưa tới 60 giây trả lời tại nhà. "
-        "*(Xem phân tích EDA, thống kê Dataset & quy trình Feature Selection 21 → 7 biến tại trang **📊 Khai phá Dữ liệu & Chọn biến**)*."
+        "**Lý do lựa chọn mô hình `Histogram Gradient Boosting — 7 câu hỏi`:** "
+        "Nắm bắt được tương tác phi tuyến giữa chỉ số BMI, huyết áp cao, mỡ máu và độ tuổi trên 253,680 mẫu khảo sát, "
+        "giữ trọn hiệu năng so với bản 10 câu mà người dùng chỉ mất chưa tới 60 giây trả lời tại nhà."
     )
-    adv_exp_label = "🔬 Xem thêm chỉ số kiểm định kỹ thuật chuyên sâu (ROC-AUC, PR-AUC Train vs. Test chống Overfitting, Brier Score)"
+    adv_exp_label = "🔬 Xem thêm chỉ số kiểm định kỹ thuật chuyên sâu"
 else:
     mc_headers = (
         "<tr>"
@@ -252,17 +290,17 @@ with st.expander("Why these 7 questions? (Plain-English justification & zero dat
     )
 
 # 6 Limitations
-st.subheader("🤖 Kiến trúc Trợ lý AI Bác sĩ: Model · RAG · Few-Shot · Chi phí & Lưu lượng/Trial" if lang_code == "vi" else "🤖 AI Doctor Architecture: Model · RAG · Few-Shot · Cost & Traffic/Trial Governance")
+st.subheader("🤖 Kiến trúc Trợ lý AI Bác sĩ: Truy xuất Tri thức, Tối ưu Chi phí & Kiểm soát Lưu lượng" if lang_code == "vi" else "🤖 AI Doctor Architecture: Model · RAG · Few-Shot · Cost & Traffic/Trial Governance")
 if lang_code == "vi":
     st.markdown(
         "<table class='clean-table'>"
-        "<thead><tr><th>Thành phần Kỹ thuật AI</th><th>Giải pháp Triển khai trên Hệ thống</th><th>Lợi ích Thực tế & Khắc phục Nhược điểm</th></tr></thead>"
+        "<thead><tr><th>Thành phần Kỹ thuật AI</th><th>Giải pháp Triển khai trên Hệ thống</th><th>Lợi ích Thực tế</th></tr></thead>"
         "<tbody>"
-        "<tr><td><b>1. Mô hình (Model Routing)</b></td><td>Định tuyến phân tầng 3 lớp: <code>Gemini 2.5 Flash</code> → <code>Cloud OpenAI-Compatible</code> → <code>Local Clinical RAG Synthesizer</code></td><td>Thông minh, linh hoạt và không phụ thuộc cứng vào một nhà cung cấp API duy nhất.</td></tr>"
-        "<tr><td><b>2. RAG (Retrieval-Augmented Generation)</b></td><td>Chỉ mục vector kép <code>TfidfVectorizer</code> (Word + Char 3–5 gram) trên <b>9 tài liệu chuẩn y khoa & dự án</b> (ADA 2025, WHO Châu Á, NIH DPP, BRFSS 2015)</td><td>Chống bịa đặt số liệu y khoa (anti-hallucination), luôn gắn trích dẫn <code>[KB-01..09]</code> khớp 100% với số liệu mô hình.</td></tr>"
-        "<tr><td><b>3. Few-Shot Prompting</b></td><td>Nhúng <b>2 ví dụ hội chẩn mẫu (2-Shot)</b> kèm hồ sơ trực tiếp của người dùng (<code>BMI</code>, <code>Điểm rủi ro %</code>, <code>What-If BMI -2</code>)</td><td>Câu trả lời ngắn gọn, cá nhân hóa sát thực tế từng người thay vì trả lời chung chung như chatbot thường.</td></tr>"
-        "<tr><td><b>4. Tối ưu Chi phí (Cost Control)</b></td><td><b>Semantic Cache</b> + chỉ truyền <b>Top-3 đoạn RAG</b> (~380 tokens thay vì 8,000+ tokens) + ưu tiên Free-Tier / Local RAG</td><td>Giảm <b>~95% chi phí token</b>; chi phí vận hành thực tế đạt <b>~$0.0000 / lượt hỏi</b> (kể cả khi mở rộng hàng nghìn sinh viên dùng thử).</td></tr>"
-        "<tr><td><b>5. Lưu lượng & Trial (Traffic Guard)</b></td><td>Bộ giới hạn cửa sổ trượt (<code>25 req/phút</code>, <code>40 lượt cloud/phiên</code>) tự động chuyển mạch sang <code>Local RAG</code> (<code>&lt;15 ms</code>)</td><td>Chống lỗi <code>HTTP 429 Rate Limit</code> khi cả lớp truy cập cùng lúc hoặc khi hết hạn ngạch API dùng thử (Zero Downtime).</td></tr>"
+        "<tr><td><b>1. Định tuyến Mô hình</b></td><td>Định tuyến phân tầng 3 lớp: <code>Gemini 2.5 Flash</code> → Mô hình đám mây dự phòng → Bộ tổng hợp tri thức cục bộ</td><td>Thông minh, linh hoạt và không phụ thuộc cứng vào một nhà cung cấp duy nhất.</td></tr>"
+        "<tr><td><b>2. Truy xuất Tri thức RAG</b></td><td>Chỉ mục vector kép trên <b>10 tài liệu chuẩn y khoa & dự án</b> (tiêu chuẩn ADA 2025, WHO Châu Á, nghiên cứu NIH DPP, BRFSS 2015)</td><td>Chống bịa đặt số liệu y khoa, đảm bảo câu trả lời khớp chính xác với dữ liệu mô hình.</td></tr>"
+        "<tr><td><b>3. Học theo Ví dụ mẫu</b></td><td>Nhúng 2 ví dụ hội chẩn chuẩn kèm hồ sơ trực tiếp của người dùng (chiều cao, cân nặng, điểm rủi ro)</td><td>Câu trả lời ngắn gọn, cá nhân hóa sát thực tế từng người dùng.</td></tr>"
+        "<tr><td><b>4. Tối ưu Chi phí</b></td><td>Lưu đệm ngữ nghĩa kết hợp nén chọn lọc 3 đoạn tri thức liên quan nhất và ưu tiên tầng miễn phí</td><td>Giảm tới <b>95% lượng dữ liệu gửi đi</b>; chi phí vận hành thực tế gần như bằng <b>0 đồng</b>.</td></tr>"
+        "<tr><td><b>5. Kiểm soát Lưu lượng & Dùng thử</b></td><td>Bộ giới hạn lưu lượng theo cửa sổ trượt tự động chuyển mạch mượt sang bộ tổng hợp cục bộ dưới 15 mili-giây</td><td>Không bao giờ nghẽn mạng hay lỗi khi nhiều người truy cập cùng lúc hoặc hết hạn mức dùng thử.</td></tr>"
         "</tbody></table>",
         unsafe_allow_html=True,
     )
@@ -283,11 +321,11 @@ else:
 st.subheader(t["ab_limits_title"])
 if lang_code == "vi":
     st.markdown(
-        "1. **Nhãn và câu trả lời tự khai báo (Self-reported):** Không có xét nghiệm máu thực tế nào được đo trong khảo sát; 'tiểu đường hoặc tiền tiểu đường' là do người dân tự báo cáo lại lời bác sĩ.\n"
-        "2. **Quần thể người trưởng thành Hoa Kỳ năm 2015:** Dữ liệu không đại diện trực tiếp cho người Việt Nam hoặc châu Á. Ở người châu Á, nguy cơ tiểu đường đã tăng cao ở mức BMI thấp hơn ($\ge 23\text{ kg/m}^2$), nên mô hình có thể đánh giá thấp rủi ro ở người châu Á có tạng người nhỏ.\n"
-        "3. **Tương quan thống kê, không phải nhân quả (Association, not cause):** Điểm quan trọng của biến chỉ phản ánh quy luật dự báo, không chứng minh quan hệ nhân quả y học.\n"
-        "4. **Độ phân tách mức độ vừa phải:** Khoảng 34% số người được gắn cờ thực sự có báo cáo bệnh (Precision) và khoảng 28–29% số ca bệnh bị bỏ sót ở ngưỡng mặc định.\n"
-        "5. **Sai số khác nhau giữa các nhóm kinh tế – xã hội:** Xem chi tiết tại trang *Công bằng Y tế (Health Equity)*; một ngưỡng cắt duy nhất không mang lại cùng tỷ lệ sai số cho mọi nhóm thu nhập.\n"
+        "1. **Nhãn và câu trả lời tự khai báo:** Không có xét nghiệm máu thực tế nào được đo trong khảo sát; tình trạng tiểu đường hoặc tiền tiểu đường là do người dân tự báo cáo lại lời bác sĩ.\n"
+        "2. **Quần thể người trưởng thành Hoa Kỳ năm 2015:** Dữ liệu không đại diện trực tiếp cho người Việt Nam hoặc châu Á. Ở người châu Á, nguy cơ tiểu đường đã tăng cao ở mức BMI thấp hơn (từ 23 kg/m² trở lên), nên mô hình có thể đánh giá thấp rủi ro ở người châu Á có tạng người nhỏ.\n"
+        "3. **Tương quan thống kê, không phải nhân quả:** Điểm quan trọng của biến chỉ phản ánh quy luật dự báo, không chứng minh quan hệ nhân quả y học.\n"
+        "4. **Độ phân tách mức độ vừa phải:** Khoảng 34% số người được gắn cờ thực sự có báo cáo bệnh và khoảng 28–29% số ca bệnh bị bỏ sót ở ngưỡng mặc định.\n"
+        "5. **Sai số khác nhau giữa các nhóm kinh tế – xã hội:** Xem chi tiết tại trang *Công bằng Y tế*; một ngưỡng cắt duy nhất không mang lại cùng tỷ lệ sai số cho mọi nhóm thu nhập.\n"
         "6. **Công cụ khảo sát, không phải phòng khám:** Hãy xem kết quả như một gợi ý để hỏi ý kiến bác sĩ, tuyệt đối không dùng làm kết luận chẩn đoán."
     )
 elif lang_code == "zh":
